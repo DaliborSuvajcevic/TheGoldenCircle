@@ -267,7 +267,7 @@ document.querySelectorAll('a.brand[href="#top"]').forEach(a=>a.addEventListener(
 /* ===== V2: smart navigation + guided flow ===== */
 (function(){
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-  const IG="https://instagram.com/onegoldenboyy", LAB="https://daliborsuvajcevic.github.io/Productlab/";
+  const IG="https://instagram.com/onegoldenboyy", LAB="https://productlab-three.vercel.app/";
   const scrollToId=id=>{const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});};
 
   /* 1. active nav link per section */
