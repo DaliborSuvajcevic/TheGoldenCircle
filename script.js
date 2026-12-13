@@ -263,3 +263,104 @@ document.querySelectorAll('a.brand[href="#top"]').forEach(a=>a.addEventListener(
     num.textContent='0'+suffix;
   }
 })();
+
+/* ===== V2: smart navigation + guided flow ===== */
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const IG="https://instagram.com/onegoldenboyy", LAB="https://daliborsuvajcevic.github.io/Productlab/";
+  const scrollToId=id=>{const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});};
+
+  /* 1. active nav link per section */
+  const map={philosophy:'#philosophy',build:'#build','trading-tools':'#app-access',shop:'#shop',community:'#community',about:'#about'};
+  const links=$$('.nav a');
+  const setActive=id=>links.forEach(a=>a.classList.toggle('active',map[id]===a.getAttribute('href')));
+  if('IntersectionObserver' in window){
+    const vis={};
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{vis[e.target.id]=e.isIntersecting?e.intersectionRatio:0});
+      const best=Object.keys(vis).sort((a,b)=>vis[b]-vis[a])[0];
+      setActive(best&&vis[best]>0?best:'');
+    },{rootMargin:'-30% 0px -50% 0px',threshold:[0,.1,.5,1]});
+    Object.keys(map).forEach(id=>{const el=document.getElementById(id); if(el) io.observe(el);});
+  }
+
+  /* 2. path picker */
+  const paths={
+    trading:{n:1,a:['#app-access',null],b:['https://goldenboyy.gumroad.com/l/xvexk',null]},
+    ai:{n:2,a:['#shop',null],b:[LAB,null]},
+    brand:{n:3,a:[LAB,null],b:['#shop',null]},
+    people:{n:4,a:['#philosophy',null],b:[IG,null]}
+  };
+  const res=$('#path-result');
+  function showPath(key){
+    const p=paths[key]; if(!res||!p) return;
+    $$('.path-opt').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.path===key)));
+    const link=(h,cls,txt)=>/^https?:/.test(h)?`<a class="${cls}" href="${h}" target="_blank" rel="noopener">${txt}</a>`:`<a class="${cls}" href="${h}">${txt}</a>`;
+    res.innerHTML=`<h3>${t('st_r'+p.n+'_h')}</h3><p>${t('st_r'+p.n+'_p')}</p><div class="path-actions">${link(p.a[0],'btn btn-gold',t('st_r'+p.n+'_a'))}${link(p.b[0],'text-link',t('st_r'+p.n+'_b'))}</div>`;
+    res.classList.remove('fresh'); void res.offsetWidth; res.classList.add('fresh');
+    res.dataset.path=key;
+  }
+  $$('.path-opt').forEach(b=>b.addEventListener('click',()=>showPath(b.dataset.path)));
+  window.__refreshPath=()=>{ if(res&&res.dataset.path) showPath(res.dataset.path); };
+
+  /* 3. next-step chip */
+  const chip=$('#next-chip'), chipLabel=$('#next-label');
+  const order=[['top',null,'nx_hero','start'],['start','start','nx_start','philosophy'],['philosophy','philosophy','nx_philosophy','build'],['build','build','nx_build','trading-tools'],['trading-tools','trading-tools','nx_trading','shop'],['shop','shop','nx_shop','community'],['community','community','nx_community','about'],['about','about','nx_about','app-access']];
+  let nextTarget='start';
+  function updateChip(){
+    if(!chip) return;
+    const y=window.scrollY, vh=window.innerHeight;
+    if(y<vh*0.35){chip.classList.remove('show');return;}
+    const mid=y+vh*0.4; let cur=null;
+    order.forEach(o=>{ if(!o[1]) return; const el=document.getElementById(o[1]); if(el && el.offsetTop<=mid) cur=o; });
+    if(!cur){chip.classList.remove('show');return;}
+    const atEnd=(window.innerHeight+y)>=document.documentElement.scrollHeight-40;
+    if(atEnd){nextTarget='__top';chipLabel.textContent=t('nx_cta');}
+    else {nextTarget=cur[3];chipLabel.textContent=t(cur[2]);}
+    chip.classList.add('show');
+  }
+  chip&&chip.addEventListener('click',()=>{ if(nextTarget==='__top') window.scrollTo({top:0,behavior:'smooth'}); else scrollToId(nextTarget); });
+  window.addEventListener('scroll',()=>{ if(!updateChip.t) updateChip.t=requestAnimationFrame(()=>{updateChip.t=0;updateChip();}); },{passive:true});
+  window.__refreshChip=updateChip; updateChip();
+
+  /* 4. quick-jump palette */
+  const box=$('#cmdk'), input=$('#cmdk-input'), list=$('#cmdk-list'), openBtn=$('#cmdk-open'), kbd=$('#cmdk-kbd');
+  if(kbd&&/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)) kbd.textContent='⌘ K';
+  const items=()=>[
+    ['q_philosophy','#philosophy','nav'],['q_build','#build','nav'],['q_systems','#trading-tools','nav'],['q_shop','#shop','nav'],['q_community','#community','nav'],['q_about','#about','nav'],
+    ['q_access','#app-access','App'],
+    ['q_journal','https://daliborsuvajcevic.github.io/Golden-trading-journal/','Tool'],['q_risk','https://daliborsuvajcevic.github.io/Gold-Risk-Calculator/','Tool'],['q_process','https://daliborsuvajcevic.github.io/Process/','Tool'],
+    ['q_lab',LAB,'Link'],['q_discord','https://discord.gg/uK7sNY3RsX','Link'],['q_ig',IG,'Link'],['q_top','#top','nav']
+  ].map(([k,h,tag])=>({label:t(k),href:h,tag})).concat(products.map(p=>({label:p.name,href:p.link,tag:'Shop'})));
+  let shown=[], sel=0;
+  function render(q){
+    const s=(q||'').trim().toLowerCase();
+    shown=items().filter(i=>!s||i.label.toLowerCase().includes(s));
+    sel=0;
+    list.innerHTML=shown.length?shown.map((i,n)=>`<li role="option" data-n="${n}" aria-selected="${n===0}">${escapeHTML(i.label)}<small>${escapeHTML(i.tag)}</small></li>`).join(''):`<li>${escapeHTML(t('cmdk_none'))}</li>`;
+  }
+  function mark(){ $$('#cmdk-list li').forEach((li,n)=>li.setAttribute('aria-selected',String(n===sel))); const a=$$('#cmdk-list li')[sel]; a&&a.scrollIntoView({block:'nearest'}); }
+  function go(i){
+    if(!i) return; close();
+    if(i.href==='#top') return window.scrollTo({top:0,behavior:'smooth'});
+    if(i.href.startsWith('#')) return scrollToId(i.href.slice(1));
+    window.open(i.href,'_blank','noopener');
+  }
+  let lastFocus=null;
+  function open(){ if(!box) return; lastFocus=document.activeElement; box.hidden=false; input.value=''; render(''); input.focus(); }
+  function close(){ if(!box||box.hidden) return; box.hidden=true; lastFocus&&lastFocus.focus&&lastFocus.focus(); }
+  openBtn&&openBtn.addEventListener('click',open);
+  input&&input.addEventListener('input',()=>render(input.value));
+  box&&box.addEventListener('click',e=>{ if(e.target===box) close(); const li=e.target.closest('li[data-n]'); if(li) go(shown[+li.dataset.n]); });
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); box.hidden?open():close(); return; }
+    if(!box||box.hidden) return;
+    if(e.key==='Escape'){ close(); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); sel=Math.min(sel+1,shown.length-1); mark(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sel=Math.max(sel-1,0); mark(); }
+    else if(e.key==='Enter'){ e.preventDefault(); go(shown[sel]); }
+  });
+
+  /* keep dynamic text in sync with language */
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{window.__refreshPath();window.__refreshChip();},0)));
+})();

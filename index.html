@@ -15,10 +15,11 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>The Golden Circle</title>
+  <meta name="claude:search" content="Single page personal brand site, dark with gold accents, serif headings. Visitors pick a goal to get a suggested next step, jump between sections with a quick search palette, and browse tools, products and a community. English and Serbian versions. A new test version of a landing page." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261122l" />
+  <link rel="stylesheet" href="style.css?v=v2a" />
   <link rel="icon" type="image/png" href="assets/golden-crown.png">
 </head>
 <body>
@@ -81,6 +82,25 @@
         </div>
       </div>
       <a class="scroll-cue" href="#philosophy"><span data-i18n="scroll">SCROLL</span><i></i></a>
+    </section>
+
+    <!-- START: guided path -->
+    <section class="start section" id="start">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n-html="st_eyebrow">START HERE <span>00</span></p>
+        <h2 data-i18n-html="st_title">What are you here to build?<br /><em>Pick one. I will point the way.</em></h2>
+      </div>
+      <div class="path-picker reveal" id="path-picker">
+        <div class="path-options" role="tablist" aria-label="Choose your goal" data-i18n-attr="aria-label:st_aria">
+          <button type="button" class="path-opt" role="tab" data-path="trading" aria-selected="false"><small>01</small><strong data-i18n="st_o1">Trade with a system</strong></button>
+          <button type="button" class="path-opt" role="tab" data-path="ai" aria-selected="false"><small>02</small><strong data-i18n="st_o2">Use AI as leverage</strong></button>
+          <button type="button" class="path-opt" role="tab" data-path="brand" aria-selected="false"><small>03</small><strong data-i18n="st_o3">Grow a brand or shop</strong></button>
+          <button type="button" class="path-opt" role="tab" data-path="people" aria-selected="false"><small>04</small><strong data-i18n="st_o4">Just see how I think</strong></button>
+        </div>
+        <div class="path-result" id="path-result" aria-live="polite">
+          <p class="path-hint" data-i18n="st_hint">Choose a goal and the next step appears here.</p>
+        </div>
+      </div>
     </section>
 
     <!-- PHILOSOPHY -->
@@ -250,8 +270,19 @@
     <div class="footer-bottom"><span data-i18n="f_built">Built with intention.</span><span data-i18n-html="f_copy">© <span id="year"></span> The Golden Circle.</span></div>
   </footer>
 
+
+  <button class="next-chip" id="next-chip" type="button" aria-label="Next step"><span id="next-label">Next</span><i aria-hidden="true">&darr;</i></button>
+
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Quick jump" data-i18n-attr="aria-label:cmdk_aria" hidden>
+    <div class="cmdk-box">
+      <input id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search sections, tools, products" data-i18n-attr="placeholder:cmdk_ph" />
+      <ul id="cmdk-list" role="listbox"></ul>
+      <p class="cmdk-foot"><span data-i18n="cmdk_foot">Enter to open, Esc to close</span></p>
+    </div>
+  </div>
+
   <div class="toast" role="status" aria-live="polite" data-i18n-html="toast">Add your Discord invite link in <strong>index.html</strong>.</div>
-  <script src="i18n.js?v=20261122l"></script>
-  <script src="script.js?v=20261122l"></script>
+  <script src="i18n.js?v=v2a"></script>
+  <script src="script.js?v=v2a"></script>
 </body>
 </html>

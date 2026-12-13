@@ -82,6 +82,16 @@ const I18N = {
     f_disclaimer: `Risk warning: trading forex and other leveraged products carries a high level of risk and can result in the loss of your capital. All content is educational and is not financial advice. Past performance does not guarantee future results.`,
     f_built: `Built with intention.`,
     f_copy: `© <span id="year"></span> The Golden Circle.`,
+    cmdk_btn: `Jump to`, cmdk_aria: `Quick jump`, cmdk_ph: `Search sections, tools, products`, cmdk_foot: `Enter to open, Esc to close`, cmdk_none: `Nothing found`,
+    st_eyebrow: `START HERE <span>00</span>`, st_title: `What are you here to build?<br /><em>Pick one. I will point the way.</em>`, st_aria: `Choose your goal`,
+    st_o1: `Trade with a system`, st_o2: `Use AI as leverage`, st_o3: `Grow a brand or shop`, st_o4: `Just see how I think`,
+    st_hint: `Choose a goal and the next step appears here.`,
+    st_r1_h: `Start with process, then risk.`, st_r1_p: `Log every trade in the journal, size positions with the risk calculator, and review behavior in Process. Tools and education only, no result is guaranteed.`, st_r1_a: `Request app access`, st_r1_b: `Get the free Starter Kit`,
+    st_r2_h: `Start with working prompts.`, st_r2_p: `The AI Prompt Collection and my workflows show how to turn AI into a repeatable part of your work.`, st_r2_a: `See AI products`, st_r2_b: `Visit Product Lab`,
+    st_r3_h: `Start with the creative.`, st_r3_p: `Product Lab builds premium product visuals for e-commerce brands. The shop has assets you can use today.`, st_r3_a: `Visit Product Lab`, st_r3_b: `Open the shop`,
+    st_r4_h: `Start with the idea.`, st_r4_p: `Five steps, one standard: Mindset, Discipline, Skills, Creation, Freedom. Read the philosophy, then decide.`, st_r4_a: `Read the philosophy`, st_r4_b: `Follow on Instagram`,
+    nx_hero: `Start here`, nx_start: `The philosophy`, nx_philosophy: `The ecosystem`, nx_build: `The systems`, nx_trading: `The shop`, nx_shop: `The community`, nx_community: `The person`, nx_about: `Request access`, nx_cta: `Back to top`,
+    q_philosophy: `Philosophy`, q_build: `Ecosystem`, q_systems: `Trading systems`, q_shop: `Shop`, q_community: `Community`, q_about: `About`, q_access: `Request app access`, q_journal: `Golden Trading Journal`, q_risk: `Gold Risk Calculator`, q_process: `Process`, q_lab: `Product Lab`, q_top: `Back to top`, q_discord: `Discord`, q_ig: `Instagram`,
     toast: `Add your Discord invite link in <strong>index.html</strong>.`
   },
   sr: {
@@ -164,6 +174,16 @@ const I18N = {
     f_disclaimer: `Upozorenje o riziku: trgovanje forexom i drugim proizvodima sa polugom nosi visok nivo rizika i može dovesti do gubitka kapitala. Sav sadržaj je edukativan i nije finansijski savet. Prošli rezultati ne garantuju buduće rezultate.`,
     f_built: `Građeno sa namerom.`,
     f_copy: `© <span id="year"></span> The Golden Circle.`,
+    cmdk_btn: `Idi na`, cmdk_aria: `Brzi skok`, cmdk_ph: `Pretraži sekcije, alate, proizvode`, cmdk_foot: `Enter otvara, Esc zatvara`, cmdk_none: `Ništa nije pronađeno`,
+    st_eyebrow: `ZAPOČNI OVDE <span>00</span>`, st_title: `Šta želiš da izgradiš?<br /><em>Izaberi jedno. Ja pokazujem put.</em>`, st_aria: `Izaberi cilj`,
+    st_o1: `Trgujem sa sistemom`, st_o2: `AI kao poluga`, st_o3: `Brend ili prodavnica`, st_o4: `Samo da vidim kako razmišljam`,
+    st_hint: `Izaberi cilj i sledeći korak se pojavljuje ovde.`,
+    st_r1_h: `Kreni od procesa, pa rizika.`, st_r1_p: `Beleži svaki trejd u žurnalu, računaj veličinu pozicije kalkulatorom rizika i prati ponašanje u Process alatu. Samo alati i edukacija, nijedan rezultat nije zagarantovan.`, st_r1_a: `Zatraži pristup aplikaciji`, st_r1_b: `Uzmi besplatni Starter Kit`,
+    st_r2_h: `Kreni od prompt-ova koji rade.`, st_r2_p: `AI Prompt Collection i moji workflow-i pokazuju kako da AI postane ponovljiv deo tvog rada.`, st_r2_a: `Pogledaj AI proizvode`, st_r2_b: `Poseti Product Lab`,
+    st_r3_h: `Kreni od vizuala.`, st_r3_p: `Product Lab pravi premium vizuale proizvoda za e-commerce brendove. Prodavnica ima materijale koje možeš da koristiš odmah.`, st_r3_a: `Poseti Product Lab`, st_r3_b: `Otvori prodavnicu`,
+    st_r4_h: `Kreni od ideje.`, st_r4_p: `Pet koraka, jedan standard: Mindset, Disciplina, Veštine, Kreacija, Sloboda. Pročitaj filozofiju pa odluči.`, st_r4_a: `Pročitaj filozofiju`, st_r4_b: `Prati na Instagramu`,
+    nx_hero: `Započni ovde`, nx_start: `Filozofija`, nx_philosophy: `Ekosistem`, nx_build: `Sistemi`, nx_trading: `Prodavnica`, nx_shop: `Zajednica`, nx_community: `Osoba`, nx_about: `Zatraži pristup`, nx_cta: `Nazad na vrh`,
+    q_philosophy: `Filozofija`, q_build: `Ekosistem`, q_systems: `Trading sistemi`, q_shop: `Prodavnica`, q_community: `Zajednica`, q_about: `O meni`, q_access: `Zatraži pristup aplikaciji`, q_journal: `Golden Trading Journal`, q_risk: `Gold Risk Calculator`, q_process: `Process`, q_lab: `Product Lab`, q_top: `Nazad na vrh`, q_discord: `Discord`, q_ig: `Instagram`,
     toast: `Dodaj svoj Discord invite link u <strong>index.html</strong>.`
   }
 };
