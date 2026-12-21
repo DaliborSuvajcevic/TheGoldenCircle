@@ -20,7 +20,7 @@ const products = [
     name: "Golden Masterclass",
     catKey: "cat_trading",
     descKey: "p2_d",
-    price: "299€",
+    price: "250€",
     image: "assets/products/masterclass.webp",
     link: "https://goldenboyy.gumroad.com/l/nwidl"
   },
@@ -170,12 +170,12 @@ function setYear() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
+const APP_URL = "https://golden-circle-liard.vercel.app/";
 const ACCESS_MAIL = "suvajcevicdaca@gmail.com";
 function setAccessLink() {
+  // Aplikacija je otvorena: korisnik sam pravi nalog, dugme vodi direktno u app (ranije mejl zahtev)
   const btn = document.getElementById("access-btn");
-  if (!btn) return;
-  const body = t("mail_body").replace(/\n/g, "\r\n");
-  btn.href = "mailto:" + ACCESS_MAIL + "?subject=" + encodeURIComponent(t("mail_subject")) + "&body=" + encodeURIComponent(body);
+  if (btn) btn.href = APP_URL;
 }
 
 function applyLang(lang, save = true) {
@@ -329,7 +329,7 @@ document.querySelectorAll('a.brand[href="#top"]').forEach(a=>a.addEventListener(
   const items=()=>[
     ['q_philosophy','#philosophy','nav'],['q_build','#build','nav'],['q_systems','#trading-tools','nav'],['q_shop','#shop','nav'],['q_community','#community','nav'],['q_about','#about','nav'],
     ['q_access','#app-access','App'],
-    ['q_journal','https://daliborsuvajcevic.github.io/Golden-trading-journal/','Tool'],['q_risk','https://daliborsuvajcevic.github.io/Gold-Risk-Calculator/','Tool'],['q_process','https://daliborsuvajcevic.github.io/Process/','Tool'],
+    ['q_journal',APP_URL+'#trading','App'],['q_risk',APP_URL+'#trading','App'],['q_process',APP_URL+'#disciplina','App'],
     ['q_lab',LAB,'Link'],['q_discord','https://discord.gg/uK7sNY3RsX','Link'],['q_ig',IG,'Link'],['q_top','#top','nav']
   ].map(([k,h,tag])=>({label:t(k),href:h,tag})).concat(products.map(p=>({label:p.name,href:p.link,tag:'Shop'})));
   let shown=[], sel=0;
