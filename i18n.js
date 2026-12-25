@@ -165,7 +165,7 @@ const I18N = {
     ab_eyebrow: `OSOBA IZA TOGA <span>07</span>`,
     ab_title: `Nisam ovde da se pravim da sam<br /><em>završio put.</em>`,
     ab_lead: `Ovo je zapis učenja, građenja, testiranja i unapređivanja, javno.`,
-    ab_p1: `Bavim se tradingom, AI-jem, digitalnim proizvodima i kreativnim uslugama. Gradim sisteme, testiram ideje, grešim i doterujem ono što funkcioniše. Ne vidim to kao odvojene identitete, već kao različite načine da razvijem sposobnost i stvorim vrednost.`,
+    ab_p1: `Bavim se trejdingom, AI-jem, digitalnim proizvodima i kreativnim uslugama. Gradim sisteme, testiram ideje, grešim i doterujem ono što funkcioniše. Ne vidim to kao odvojene identitete, već kao različite načine da razvijem sposobnost i stvorim vrednost.`,
     ab_p2: `Ne moram da pokažem savršen rezultat. Moram da budem iskren o procesu, preuzmem odgovornost za svoje odluke i nastavim da postajem sposobniji, pa da gradim odatle.`,
     ab_link: `Prati građenje na Instagramu`,
     ct_title: `Postani sposoban.<br /><em>Onda gradi.</em>`,
