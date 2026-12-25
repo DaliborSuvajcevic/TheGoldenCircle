@@ -124,7 +124,7 @@ const I18N = {
     scroll: `SKROLUJ`,
     ph_eyebrow: `IDEJA <span>02</span>`,
     ph_title: `Jedna filozofija.<br /><em>Mnogo načina da gradiš.</em>`,
-    ph_display: `The Golden Circle je o tome da postaneš osoba sposobna da izgradi život koji želiš. Ne čekajući savršen trenutak, već unapređujući kako razmišljaš, delaš i stvaraš.`,
+    ph_display: `The Golden Circle je o tome da postaneš osoba sposobna da izgradi život koji želiš. Ne čekajući savršen trenutak, već unapređujući kako razmišljaš, radiš i stvaraš.`,
     ph_muted: `Trejding, AI, digitalni proizvodi, rad sa klijentima i zajednica su različite primene iste filozofije. Uči promišljeno. Preuzmi odgovornost za svoje odluke. Gradi sisteme koji dobar rad čine ponovljivim. <strong>Industrija se može promeniti. Standard ostaje.</strong>`,
     n1: `MENTALITET`, n2: `DISCIPLINA`, n3: `VEŠTINE`, n4: `STVARANJE`, n5: `SLOBODA`,
     pr1_h: `Mentalitet`, pr1_p: `Preispitaj svoje pretpostavke. Sagledaj situaciju jasno i fokusiraj se na ono na šta možeš da utičeš, pre svega na svoju sledeću odluku.`,
