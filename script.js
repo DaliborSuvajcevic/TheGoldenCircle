@@ -25,7 +25,7 @@ const products = [
     link: "https://goldenboyy.gumroad.com/l/nwidl"
   },
   {
-    name: "AI Prompt Collection",
+    name: "Golden Clarity",
     catKey: "cat_ai",
     descKey: "p3_d",
     price: "19.99€",
