@@ -16,7 +16,7 @@ const I18N = {
     nav_access: `App`,
     app_tag: `THE GOLDEN CIRCLE APP`, app_h: `Everything in one place.<br /><em>Create your free account.</em>`,
     app_p: `Discipline, trading journal, risk calculator and daily XAU/USD and EUR/USD news in one app. Create a free account and start today, on your phone or computer.`,
-    app_btn: `Open the app`, app_note: `Free to use. Questions? Write to`,
+    app_btn: `Open the app`, app_note: `Free to use. Questions? Message me on`,
     mail_subject: `Access request: The Golden Circle app`,
     mail_body: `Hi Dalibor,\n\nI would like access to The Golden Circle app.\n\nMy name:\nInstagram (optional):\n\nThanks!`,
     nav_philosophy: `Philosophy`, nav_build: `Build`, nav_shop: `Shop`, nav_community: `Community`, nav_about: `About`,
@@ -92,6 +92,8 @@ const I18N = {
     st_r4_h: `Start with the idea.`, st_r4_p: `Five steps, one standard: Mindset, Discipline, Skills, Creation, Freedom. Read the philosophy, then decide.`, st_r4_a: `Read the philosophy`, st_r4_b: `Follow on Instagram`,
     nx_hero: `Start here`, nx_start: `The philosophy`, nx_philosophy: `The ecosystem`, nx_build: `The systems`, nx_trading: `The shop`, nx_shop: `The community`, nx_community: `The person`, nx_about: `The app`, nx_cta: `Back to top`,
     q_philosophy: `Philosophy`, q_build: `Ecosystem`, q_systems: `Trading systems`, q_shop: `Shop`, q_community: `Community`, q_about: `About`, q_access: `The Golden Circle app`, q_journal: `Golden Trading Journal`, q_risk: `Gold Risk Calculator`, q_process: `Discipline`, q_lab: `Product Lab`, q_top: `Back to top`, q_discord: `Discord`, q_ig: `Instagram`,
+    app_h_lock: `Everything in one place.<br /><em>Coming January 1.</em>`, app_p_lock: `Discipline, trading journal, risk calculator and daily XAU/USD and EUR/USD news in one free app. It opens on January 1.`,
+    lock_label: `Unlocks in`, cd_d: `days`, cd_h: `hours`, cd_m: `minutes`, cd_s: `seconds`, lock_btn: `Available January 1`, lock_note: `The app becomes available when the countdown ends.`, lock_badge: `Jan 1`, st_r1_a_lock: `See when it opens`,
     toast: `Add your Discord invite link in <strong>index.html</strong>.`
   },
   sr: {
@@ -108,7 +110,7 @@ const I18N = {
     nav_access: `App`,
     app_tag: `THE GOLDEN CIRCLE APLIKACIJA`, app_h: `Sve na jednom mestu.<br /><em>Napravi besplatan nalog.</em>`,
     app_p: `Disciplina, trading dnevnik, kalkulator rizika i dnevne vesti za XAU/USD i EUR/USD u jednoj aplikaciji. Napravi besplatan nalog i kreni danas, na telefonu ili računaru.`,
-    app_btn: `Otvori aplikaciju`, app_note: `Korišćenje je besplatno. Pitanja? Piši na`,
+    app_btn: `Otvori aplikaciju`, app_note: `Korišćenje je besplatno. Pitanja? Piši mi na`,
     mail_subject: `Zahtev za pristup: The Golden Circle aplikacija`,
     mail_body: `Zdravo Dalibore,\n\nželim pristup aplikaciji The Golden Circle.\n\nMoje ime:\nInstagram (opciono):\n\nHvala!`,
     nav_philosophy: `Filozofija`, nav_build: `Gradnja`, nav_shop: `Prodavnica`, nav_community: `Zajednica`, nav_about: `O meni`,
@@ -184,6 +186,8 @@ const I18N = {
     st_r4_h: `Kreni od ideje.`, st_r4_p: `Pet koraka, jedan standard: Mindset, Disciplina, Veštine, Kreacija, Sloboda. Pročitaj filozofiju pa odluči.`, st_r4_a: `Pročitaj filozofiju`, st_r4_b: `Prati na Instagramu`,
     nx_hero: `Započni ovde`, nx_start: `Filozofija`, nx_philosophy: `Ekosistem`, nx_build: `Sistemi`, nx_trading: `Prodavnica`, nx_shop: `Zajednica`, nx_community: `Osoba`, nx_about: `Aplikacija`, nx_cta: `Nazad na vrh`,
     q_philosophy: `Filozofija`, q_build: `Ekosistem`, q_systems: `Trading sistemi`, q_shop: `Prodavnica`, q_community: `Zajednica`, q_about: `O meni`, q_access: `The Golden Circle aplikacija`, q_journal: `Golden Trading Journal`, q_risk: `Gold Risk Calculator`, q_process: `Disciplina`, q_lab: `Product Lab`, q_top: `Nazad na vrh`, q_discord: `Discord`, q_ig: `Instagram`,
+    app_h_lock: `Sve na jednom mestu.<br /><em>Stiže 1. januara.</em>`, app_p_lock: `Disciplina, trading dnevnik, kalkulator rizika i dnevne vesti za XAU/USD i EUR/USD u jednoj besplatnoj aplikaciji. Otvara se 1. januara.`,
+    lock_label: `Otključava se za`, cd_d: `dana`, cd_h: `sati`, cd_m: `minuta`, cd_s: `sekundi`, lock_btn: `Dostupno 1. januara`, lock_note: `Aplikacija postaje dostupna kada odbrojavanje istekne.`, lock_badge: `1. januar`, st_r1_a_lock: `Pogledaj kad se otvara`,
     toast: `Dodaj svoj Discord invite link u <strong>index.html</strong>.`
   }
 };

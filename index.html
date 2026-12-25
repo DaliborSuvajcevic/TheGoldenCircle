@@ -19,10 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=v2a" />
+  <link rel="stylesheet" href="style.css?v=lock1" />
   <link rel="icon" type="image/png" href="assets/golden-crown.png">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+  <script>window.APP_UNLOCK=Date.UTC(2026,11,31,23,0,0);if(Date.now()<window.APP_UNLOCK)document.documentElement.classList.add("app-locked");</script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -181,26 +182,37 @@
       </div>
 
       <div class="systems-list">
-        <a class="system-row reveal" href="https://golden-circle-liard.vercel.app/#trading" target="_blank" rel="noopener">
-          <div class="system-no">01</div><div><span data-i18n="s1_tag">TRADING / JOURNAL</span><h3>Golden Trading Journal</h3><p data-i18n="s1_p">Track trades, performance, discipline, emotions, drawdown and the patterns behind your results.</p></div>
+        <a class="system-row reveal app-link" href="https://golden-circle-liard.vercel.app/#trading" target="_blank" rel="noopener">
+          <div class="system-no">01</div><div><span class="lock-badge" data-i18n="lock_badge">Jan 1</span><span data-i18n="s1_tag">TRADING / JOURNAL</span><h3>Golden Trading Journal</h3><p data-i18n="s1_p">Track trades, performance, discipline, emotions, drawdown and the patterns behind your results.</p></div>
         </a>
-        <a class="system-row reveal" href="https://golden-circle-liard.vercel.app/#trading" target="_blank" rel="noopener">
-          <div class="system-no">02</div><div><span data-i18n="s2_tag">TRADING / RISK</span><h3>Gold Risk Calculator</h3><p data-i18n="s2_p">Calculate position size and risk for XAU/USD before the trade, not after the mistake.</p></div>
+        <a class="system-row reveal app-link" href="https://golden-circle-liard.vercel.app/#trading" target="_blank" rel="noopener">
+          <div class="system-no">02</div><div><span class="lock-badge" data-i18n="lock_badge">Jan 1</span><span data-i18n="s2_tag">TRADING / RISK</span><h3>Gold Risk Calculator</h3><p data-i18n="s2_p">Calculate position size and risk for XAU/USD before the trade, not after the mistake.</p></div>
         </a>
-        <a class="system-row reveal" href="https://golden-circle-liard.vercel.app/#disciplina" target="_blank" rel="noopener">
-          <div class="system-no">03</div><div><span data-i18n="s3_tag">PROCESS / DISCIPLINE</span><h3 data-i18n="s3_h">Discipline</h3><p data-i18n="s3_p">A simple system for tracking the process itself, because outcomes are easier to improve when the behavior is visible.</p></div>
+        <a class="system-row reveal app-link" href="https://golden-circle-liard.vercel.app/#disciplina" target="_blank" rel="noopener">
+          <div class="system-no">03</div><div><span class="lock-badge" data-i18n="lock_badge">Jan 1</span><span data-i18n="s3_tag">PROCESS / DISCIPLINE</span><h3 data-i18n="s3_h">Discipline</h3><p data-i18n="s3_p">A simple system for tracking the process itself, because outcomes are easier to improve when the behavior is visible.</p></div>
         </a>
       </div>
 
       <div class="access-block reveal" id="app-access">
         <div class="access-copy">
           <p class="access-tag" data-i18n="app_tag">THE GOLDEN CIRCLE APP</p>
-          <h3 data-i18n-html="app_h">Everything in one place.<br /><em>Create your free account.</em></h3>
-          <p class="access-text" data-i18n="app_p">Discipline, trading journal, risk calculator and daily XAU/USD and EUR/USD news in one app. Create a free account and start today, on your phone or computer.</p>
+          <h3 id="app-h" data-i18n-html="app_h">Everything in one place.<br /><em>Create your free account.</em></h3>
+          <p class="access-text" id="app-p" data-i18n="app_p">Discipline, trading journal, risk calculator and daily XAU/USD and EUR/USD news in one app. Create a free account and start today, on your phone or computer.</p>
         </div>
-        <div class="access-action">
+        <div class="access-action access-locked">
+          <p class="lock-label" data-i18n="lock_label">Unlocks in</p>
+          <div class="countdown" aria-live="polite">
+            <div><strong data-cd="d">00</strong><span data-i18n="cd_d">days</span></div>
+            <div><strong data-cd="h">00</strong><span data-i18n="cd_h">hours</span></div>
+            <div><strong data-cd="m">00</strong><span data-i18n="cd_m">minutes</span></div>
+            <div><strong data-cd="s">00</strong><span data-i18n="cd_s">seconds</span></div>
+          </div>
+          <span class="btn btn-locked" aria-disabled="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="lock_btn">Available January 1</span></span>
+          <p class="access-note" data-i18n="lock_note">The app becomes available when the countdown ends.</p>
+        </div>
+        <div class="access-action access-open">
           <a class="btn btn-gold" id="access-btn" href="https://golden-circle-liard.vercel.app/" target="_blank" rel="noopener" data-i18n="app_btn">Open the app</a>
-          <p class="access-note"><span data-i18n="app_note">Free to use. Questions? Write to</span> <a href="mailto:suvajcevicdaca@gmail.com">suvajcevicdaca@gmail.com</a></p>
+          <p class="access-note"><span data-i18n="app_note">Free to use. Questions? Message me on</span> <a href="https://instagram.com/onegoldenboyy" target="_blank" rel="noopener">Instagram</a></p>
         </div>
       </div>
       <p class="risk-note reveal" data-i18n="risk">Trading involves a substantial risk of loss and is not suitable for everyone. Nothing on this site is financial advice. Tools and education are provided for learning purposes, and no result is guaranteed.</p>
@@ -284,7 +296,7 @@
   </div>
 
   <div class="toast" role="status" aria-live="polite" data-i18n-html="toast">Add your Discord invite link in <strong>index.html</strong>.</div>
-  <script src="i18n.js?v=v2a"></script>
-  <script src="script.js?v=v2a"></script>
+  <script src="i18n.js?v=lock1"></script>
+  <script src="script.js?v=lock1"></script>
 </body>
 </html>

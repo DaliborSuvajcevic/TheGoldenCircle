@@ -171,7 +171,6 @@ function setYear() {
 }
 
 const APP_URL = "https://golden-circle-liard.vercel.app/";
-const ACCESS_MAIL = "suvajcevicdaca@gmail.com";
 function setAccessLink() {
   // Aplikacija je otvorena: korisnik sam pravi nalog, dugme vodi direktno u app (ranije mejl zahtev)
   const btn = document.getElementById("access-btn");
@@ -195,13 +194,42 @@ function applyLang(lang, save = true) {
   setMeta('meta[name="description"]', t("meta_desc"));
   setMeta('meta[property="og:title"]', t("og_title"));
   setMeta('meta[property="og:description"]', t("og_desc"));
-  document.querySelectorAll(".lang-btn").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
+  
+
+document.querySelectorAll(".lang-btn").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
   toggle?.setAttribute("aria-label", nav?.classList.contains("open") ? t("nav_close") : t("nav_open"));
   renderProducts();
   setYear();
   setAccessLink();
   if (save) { try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ } }
 }
+
+/* ===== App lock until January 1 (00:00 Belgrade) ===== */
+const APP_UNLOCK = window.APP_UNLOCK || Date.UTC(2026,11,31,23,0,0);
+const appLocked = () => Date.now() < APP_UNLOCK;
+(function(){
+  const rows=[...document.querySelectorAll('a.app-link')];
+  rows.forEach(a=>{a.dataset.href=a.getAttribute('href');});
+  const h=document.getElementById('app-h'), pp=document.getElementById('app-p');
+  function setState(locked){
+    document.documentElement.classList.toggle('app-locked',locked);
+    rows.forEach(a=>{ if(locked){a.setAttribute('href','#app-access');a.removeAttribute('target');}
+      else {a.setAttribute('href',a.dataset.href);a.setAttribute('target','_blank');} });
+    if(h) h.setAttribute('data-i18n-html', locked?'app_h_lock':'app_h');
+    if(pp) pp.setAttribute('data-i18n', locked?'app_p_lock':'app_p');
+  }
+  setState(appLocked());
+  if(!appLocked()) return;
+  const pad=n=>String(n).padStart(2,'0');
+  let timer;
+  function tick(){
+    const d=Math.max(0,APP_UNLOCK-Date.now()), s=Math.floor(d/1000);
+    const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+    document.querySelectorAll('[data-cd]').forEach(e=>{e.textContent=pad(v[e.dataset.cd]);});
+    if(d<=0){ clearInterval(timer); setState(false); if(typeof applyLang==='function') applyLang(currentLang,false); if(window.__refreshPath) window.__refreshPath(); }
+  }
+  tick(); timer=setInterval(tick,1000);
+})();
 
 document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
 applyLang(getInitialLang(), false);
@@ -296,7 +324,7 @@ document.querySelectorAll('a.brand[href="#top"]').forEach(a=>a.addEventListener(
     const p=paths[key]; if(!res||!p) return;
     $$('.path-opt').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.path===key)));
     const link=(h,cls,txt)=>/^https?:/.test(h)?`<a class="${cls}" href="${h}" target="_blank" rel="noopener">${txt}</a>`:`<a class="${cls}" href="${h}">${txt}</a>`;
-    res.innerHTML=`<h3>${t('st_r'+p.n+'_h')}</h3><p>${t('st_r'+p.n+'_p')}</p><div class="path-actions">${link(p.a[0],'btn btn-gold',t('st_r'+p.n+'_a'))}${link(p.b[0],'text-link',t('st_r'+p.n+'_b'))}</div>`;
+    res.innerHTML=`<h3>${t('st_r'+p.n+'_h')}</h3><p>${t('st_r'+p.n+'_p')}</p><div class="path-actions">${link(p.a[0],'btn btn-gold',t('st_r'+p.n+'_a'+((p.n===1&&appLocked())?'_lock':'')))}${link(p.b[0],'text-link',t('st_r'+p.n+'_b'))}</div>`;
     res.classList.remove('fresh'); void res.offsetWidth; res.classList.add('fresh');
     res.dataset.path=key;
   }
@@ -329,7 +357,7 @@ document.querySelectorAll('a.brand[href="#top"]').forEach(a=>a.addEventListener(
   const items=()=>[
     ['q_philosophy','#philosophy','nav'],['q_build','#build','nav'],['q_systems','#trading-tools','nav'],['q_shop','#shop','nav'],['q_community','#community','nav'],['q_about','#about','nav'],
     ['q_access','#app-access','App'],
-    ['q_journal',APP_URL+'#trading','App'],['q_risk',APP_URL+'#trading','App'],['q_process',APP_URL+'#disciplina','App'],
+    ...(appLocked()?[['q_journal','#app-access','App'],['q_risk','#app-access','App'],['q_process','#app-access','App']]:[['q_journal',APP_URL+'#trading','App'],['q_risk',APP_URL+'#trading','App'],['q_process',APP_URL+'#disciplina','App']]),
     ['q_lab',LAB,'Link'],['q_discord','https://discord.gg/uK7sNY3RsX','Link'],['q_ig',IG,'Link'],['q_top','#top','nav']
   ].map(([k,h,tag])=>({label:t(k),href:h,tag})).concat(products.map(p=>({label:p.name,href:p.link,tag:'Shop'})));
   let shown=[], sel=0;
