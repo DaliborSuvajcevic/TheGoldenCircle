@@ -28,7 +28,7 @@ const products = [
     name: "AI Prompt Collection",
     catKey: "cat_ai",
     descKey: "p3_d",
-    price: "4.99€",
+    price: "19.99€",
     image: "assets/products/ai-prompts.webp",
     link: "https://goldenboyy.gumroad.com/l/wfoepq"
   },
